@@ -1,27 +1,3 @@
-// import { defineConfig } from "vite";
-// import autoprefixer from "autoprefixer";
-// import { fileURLToPath, URL } from "node:url";
-
-// export default defineConfig({
-//   base: "/detailing-site/",
-//   css: {
-//     postcss: {
-//       plugins: [autoprefixer()],
-//     },
-//   },
-//   resolve: {
-//     alias: {
-//       // 2. Говорим Vite, что символ @ — это ссылка на папку ./src
-//       "@": fileURLToPath(new URL("./src", import.meta.url)),
-//     },
-//   },
-//   server: {
-//     host: "automania.local",
-//     port: 5173,
-//   },
-// });
-
-
 import { defineConfig } from "vite";
 import autoprefixer from "autoprefixer";
 import { fileURLToPath, URL } from "node:url";
@@ -39,7 +15,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: mode === "grav" ? {
-    assetsInlineLimit: 0, // не встраивать мелкие svg в base64, если нужно
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         entryFileNames: "js/main.js",
