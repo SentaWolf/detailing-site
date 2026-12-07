@@ -14,12 +14,38 @@
       content="#687069"
       media="(prefers-color-scheme: dark)"
     />
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload шрифтов -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Russo+One&display=swap"
-      rel="stylesheet"
-    /> -->
+      rel="preload"
+      href="./src/assets/fonts/russo-one/russo-one-v18-cyrillic_latin-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="./src/assets/fonts/montserrat/montserrat-v31-cyrillic_latin-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Preload критичных изображений -->
+    <link
+      rel="preload"
+      href="./src/assets/images/car.webp"
+      as="image"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="./logo.svg"
+      as="image"
+      type="image/svg+xml"
+      fetchpriority="high"
+    />
 
     <title>detailing</title>
   </head>
@@ -31,6 +57,8 @@
             <img
               src="/logo.svg"
               alt="Название Автосервиса — ремонт автомобилей"
+              width="48"
+              height="48"
             />
           </a>
 
@@ -77,12 +105,15 @@
             target="_blank"
             rel="noopener noreferrer"
             data-scroll-to="#contactsMapSection"
+            aria-label="Как доехать — открыть маршрут в Яндекс.Картах"
           >
             <img
               class="header__btn-icon"
               src="./src/assets/icons/routeIcon.svg"
               alt=""
               aria-hidden="true"
+              width="22px"
+              height="24px"
             />
             <span class="header__btn-text">Как доехать</span>
           </a>
@@ -210,7 +241,7 @@
           </div>
           <div class="card-small">
             <div class="card-small__outer">
-              <h4 class="card-small__heading">Студия в цифрах</h4>
+              <h2 class="card-small__heading">Студия в цифрах</h2>
               <div class="card-small__inner">
                 <div class="card-small__icon"></div>
                 <div class="card-small__content">
@@ -249,6 +280,7 @@
                 src="/advantages/advantages1-professional-approach.webp"
                 alt="Детейлинг"
                 class="card-main__image"
+                loading="lazy"
               />
             </div>
 
@@ -258,6 +290,7 @@
                 src="/advantages/advantages2-premium-materials.webp"
                 alt="Детейлинг"
                 class="card-main__image"
+                loading="lazy"
               />
             </div>
 
@@ -267,6 +300,7 @@
                 src="/advantages/advantages3-quality-garanty.webp"
                 alt="Детейлинг"
                 class="card-main__image"
+                loading="lazy"
               />
             </div>
 
@@ -276,6 +310,7 @@
                 src="/advantages/advantages4-comfort.webp"
                 alt="Детейлинг"
                 class="card-main__image"
+                loading="lazy"
               />
             </div>
 
@@ -292,7 +327,7 @@
               ></button>
             </div>
           </div>
-          <button class="advantages__btn-show-more"></button>
+          <button class="advantages__btn-show-more" aria-label="Показать описание преимущества"></button>
 
           <div class="card-desc">
             <div class="card-desc__slider" data-id="1">
@@ -820,8 +855,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services1.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Оклейка капота красного автомобиля защитной полиуретановой плёнкой"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Оклейка кузова плёнкой</h3>
@@ -842,8 +878,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services2.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Нанесение керамического защитного покрытия аппликатором на капот автомобиля"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Керамическое покрытие</h3>
@@ -863,8 +900,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services3.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Абразивная полировка крыла автомобиля полировальной машинкой"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Абразивная полировка кузова</h3>
@@ -884,8 +922,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services4.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Глубокая химчистка кожаного салона автомобиля мастером детейлинга"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Глубокая химчистка салона</h3>
@@ -905,8 +944,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services5.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Нанесение защитного состава губкой на кожаное сиденье автомобиля"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">
@@ -928,8 +968,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services6.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Детейлинг-мойка двигателя и подкапотного пространства очищающей пеной и кистью"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">
@@ -951,8 +992,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services7.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Трехфазная бесконтактная детейлинг-мойка кузова и колесных дисков автомобиля"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Премиум-мойка кузова 3 фазы</h3>
@@ -972,8 +1014,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services8.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Сравнение эффекта гидрофобного покрытия Антидождь на лобовом стекле во время дождя"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">
@@ -995,8 +1038,9 @@
               <div class="services__card-image-wrap">
                 <img
                   src="/services/services9.webp"
-                  alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                  alt="Удаление вмятины на двери автомобиля без покраски по технологии PDR"
                   class="services__card-image"
+                  loading="lazy"
                 />
               </div>
               <h3 class="services__card-title">Удаление вмятин без покраски</h3>
@@ -1028,7 +1072,6 @@
 
       <div class="reviews__container">
         <div class="reviews__header">
-          <meta content="AutoMania" />
           <h2 class="reviews__title" id="reviewsTitle">
             <span class="reviews__title-front">
               ЧЕСТНЫЙ<wbr /> РЕЙТИНГ <wbr />НА КАРТАХ<wbr />«<span
@@ -1995,7 +2038,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services1.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Оклейка капота красного автомобиля защитной полиуретановой плёнкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2010,7 +2053,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services2.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение керамического защитного покрытия аппликатором на капот автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2025,7 +2068,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services3.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Абразивная полировка крыла автомобиля полировальной машинкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2040,7 +2083,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services4.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Глубокая химчистка кожаного салона автомобиля мастером детейлинга"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2055,7 +2098,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services5.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение защитного состава губкой на кожаное сиденье автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2070,7 +2113,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services6.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Детейлинг-мойка двигателя и подкапотного пространства очищающей пеной и кистью"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2085,7 +2128,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services1.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Оклейка капота красного автомобиля защитной полиуретановой плёнкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2100,7 +2143,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services2.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение керамического защитного покрытия аппликатором на капот автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2115,7 +2158,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services3.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Абразивная полировка крыла автомобиля полировальной машинкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2130,7 +2173,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services4.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Глубокая химчистка кожаного салона автомобиля мастером детейлинга"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2145,7 +2188,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services5.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение защитного состава губкой на кожаное сиденье автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2160,7 +2203,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services6.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Детейлинг-мойка двигателя и подкапотного пространства очищающей пеной и кистью"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2175,7 +2218,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services1.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Оклейка капота красного автомобиля защитной полиуретановой плёнкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2190,7 +2233,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services2.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение керамического защитного покрытия аппликатором на капот автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2205,7 +2248,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services3.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Абразивная полировка крыла автомобиля полировальной машинкой"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2220,7 +2263,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services4.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Глубокая химчистка кожаного салона автомобиля мастером детейлинга"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2235,7 +2278,7 @@
               <figure class="gallery__thumb-wrap">
                 <img
                   src="/services/services5.webp"
-                  alt="Защитная оклейка автомобиля"
+                  alt="Нанесение защитного состава губкой на кожаное сиденье автомобиля"
                   class="gallery__img"
                   loading="lazy"
                 />
@@ -2308,7 +2351,10 @@
                 required
                 aria-required="true"
                 autocomplete="name"
-              />
+                minlength="2"
+                maxlength="50"
+                pattern="[A-Za-zА-Яа-яЁё\s\.\-]+"
+                title="Только буквы, пробелы, точки и дефисы"/>
             </div>
 
             <div class="contacts__input-group">
@@ -2337,7 +2383,7 @@
               />
               <label class="contacts__privacy-label" for="userPrivacy">
                 Согласиться с
-                <a href="{{ base_url }}/privacy"
+                <a href="/privacy"
                   >политикой конфиденциальности</a
                 >
               </label>
@@ -2747,11 +2793,6 @@
         </div>
       </div>
     </div>
-
-    <script
-      src="https://api-maps.yandex.ru/v3/?apikey=db41ff64-1031-4108-a5e1-ad6b420ab6d5&lang=ru_RU"
-      type="text/javascript"
-    ></script>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

@@ -49,9 +49,13 @@ export async function initContactsMap() {
   const studioMarkerElement = document.createElement("div");
   studioMarkerElement.className = "map-marker map-marker--studio";
 
+  const markerIcon = window.mapMarkerIcon || `${import.meta.env.BASE_URL}logo.svg`;
+  const markerAlt = window.mapMarkerAlt || "Детейлинг студия Automania";
+
   studioMarkerElement.innerHTML = `
-    <img src="${import.meta.env.BASE_URL}logo.svg" alt="Детейлинг студия Automania">
+    <img src="${markerIcon}" alt="${markerAlt}">
   `;
+
   const studioMarker = new ymaps3.YMapMarker(
     {
       coordinates: studioCoordinates,
