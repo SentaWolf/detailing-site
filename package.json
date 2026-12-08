@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:grav": "vite build --mode grav && scp -r dist/css dist/js legalse1@freddy.beget.com:~/https://promotion197.com && ssh legalse1@freddy.beget.com \"rm -rf ~/https://promotion197.com*\""
   },
   "devDependencies": {
     "autoprefixer": "^10.5.4",
