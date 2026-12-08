@@ -99,8 +99,8 @@
       color: transparent;
       -webkit-text-stroke: 1px white;
       text-stroke: 1px white;
-      transform: translate(-5px, 0);
-      margin-right: -5px;
+      transform: translate(-3px, 0);
+      margin-right: -3px;
       pointer-events: none;
 
       @media screen and (max-width: $breakpoint-md) {
@@ -139,7 +139,7 @@
 
   &__label {
     color: $cream;
-    font-weight: $medium;
+    font-weight: $regular;
     font-size: 16px;
   }
 
@@ -209,7 +209,7 @@
     padding: 12px;
     border-radius: 5px;
     color: black;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: $regular;
     text-transform: uppercase;
     background-color: $cream;
@@ -292,7 +292,7 @@
     color: white;
     font-family: $font-alt;
     font-size: 20px;
-    font-weight: $medium;
+    font-weight: $regular;
     border-bottom: 1px solid rgba($light-blue, 0.5);
     @include flex(column, $align: flex-start);
     gap: 24px;
@@ -308,6 +308,7 @@
 
   &__schedule-label {
     color: $light-green;
+    font-weight: $medium;
   }
 
   &__address-data {
@@ -430,15 +431,15 @@
 
     background: linear-gradient(
       to right,
-      $dark-green 0%,
-      $light-green 30%,
+      $light-green 0%,
+      $dark-green 50%,
       $dark-blue 100%
     );
   }
 
   &__container {
     @include container-base;
-    color: $dark-green;
+    color: $light-green;
     font-size: 14px;
     font-family: $font-alt;
     font-weight: $regular;
@@ -457,7 +458,7 @@
 
     @media (hover: hover) {
       &:hover {
-        text-decoration-color: $dark-green;
+        text-decoration-color: $light-green;
       }
     }
   }

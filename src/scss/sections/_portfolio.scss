@@ -98,7 +98,7 @@
       color: transparent;
       -webkit-text-stroke: 1px white;
       text-stroke: 1px white;
-      transform: translate(-5px, 0);
+      transform: translate(-3px, 0);
       z-index: -1;
       pointer-events: none;
 
@@ -163,7 +163,7 @@
     aspect-ratio: 1 / 1;
     width: 52px;
     background-color: rgba($bg-main, 0.8);
-    box-shadow: inset 0 0 8px 4px $light-blue;
+    // box-shadow: inset 0 0 8px 4px $light-blue;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100%;
@@ -180,8 +180,8 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: rgba($dark-green, 0.8);
-        box-shadow: inset 0 0 4px 2px $light-blue;
+        background-color: black;
+        box-shadow: inset 0 0 4px 2px white;
       }
     }
 
@@ -222,10 +222,10 @@
     align-content: center;
     flex-basis: calc(64% - 16px);
     height: 100%;
-    border: 3px solid white;
+    border: 2px solid white;
     box-shadow:
       -24px 24px 12px 0 rgba(black, 0.5),
-      16px -16px 24px 0 rgba($light-blue, 0.8);
+      16px -16px 24px 0 $dark-green;
     background-color: rgba(black, 0.5);
 
     @include media-max($breakpoint-xl) {
@@ -237,7 +237,6 @@
     }
     @media screen and (max-width: $breakpoint-md),
       screen and (max-height: $breakpoint-md) {
-      border: 2px solid white;
     }
   }
 
@@ -341,8 +340,8 @@
     flex-basis: calc(36% - 16px);
     height: 100%;
     background-color: rgba(black, 0.5);
-    border: 3px solid white;
-    box-shadow: 16px -16px 24px 0 rgba($light-green, 0.8);
+    border: 2px solid white;
+    box-shadow: 16px -16px 24px 0 rgba($cream, 0.5);
     position: relative;
 
     @include media-max($breakpoint-xl) {
@@ -371,10 +370,6 @@
         visibility: visible;
         pointer-events: auto;
       }
-    }
-    @media screen and (max-width: $breakpoint-md),
-      screen and (max-height: $breakpoint-md) {
-      border: 2px solid white;
     }
   }
 
@@ -460,7 +455,7 @@
 
   &__info-title {
     grid-row: 1;
-    font-weight: $semi-bold;
+    font-weight: $medium;
     font-size: 24px;
     text-align: center;
 
@@ -497,11 +492,11 @@
   }
 
   &__meta-label {
-    @include io-text($cream, $medium, 5%);
+    @include io-text($cream, $medium, normal);
   }
 
   &__meta-value {
-    @include io-text;
+    @include io-text($lttr: 2%);
   }
 
   &__desc {
@@ -520,15 +515,15 @@
 
   &__desc-text {
     @include io-text;
-    line-height: 1.3;
+    line-height: 32px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
     word-break: break-word;
     -webkit-line-clamp: var(--desc-clamp, 3);
-    max-height: calc(var(--desc-clamp, 3) * var(--desc-line-height, 1.3em));
-
-    line-height: var(--desc-line-height, 1.3em);
+    max-height: calc(var(--desc-clamp, 3) * var(--desc-line-height, 32px));
+    word-spacing: 20%;
+    line-height: var(--desc-line-height, 32px);
   }
 
   &__more-btn {
@@ -536,7 +531,7 @@
     justify-self: center;
     align-self: end;
     @include io-text(rgba(white, 0.5), $medium);
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
     text-align: center;
     padding: 8px;
@@ -570,7 +565,7 @@
 
 .portfolio-popup {
   &__title {
-    font-size: 24px;
+    font-size: 20px;
     color: $text-light;
     font-weight: $medium;
     text-align: center;
@@ -607,11 +602,16 @@
 
   &__value {
     @include io-text;
+    line-height: 1.5em;
+    text-indent: 2em;
+    color: $light-blue;
   }
 
   &__text {
     @include io-text($lttr: normal);
     word-spacing: 0.25em;
     line-height: 1.5em;
+    color: $light-blue;
+    text-indent: 2em;
   }
 }

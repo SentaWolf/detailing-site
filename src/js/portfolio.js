@@ -88,7 +88,7 @@ export function initPortfolioAmbientLight() {
 }
 
 const FALLBACK_FONT_SIZE = 16;
-const FALLBACK_LINE_HEIGHT = 1.3;
+const FALLBACK_LINE_HEIGHT = 32;
 const SUBPIXEL_BUFFER = 2;
 const VISIBLE_ITEMS_LIMIT = 3;
 

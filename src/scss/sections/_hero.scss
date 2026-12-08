@@ -235,7 +235,7 @@
           &.is-hovered {
             .car-body {
               transform: translateZ(24px) translateX(24px) translateY(12px);
-              filter: contrast(1.2) drop-shadow(0 0 24px rgba($light-blue, 0.6));
+              filter: contrast(1.2) drop-shadow(0 0 24px rgba($dark-green, 0.6));
             }
 
             .car-lights {
@@ -440,7 +440,7 @@
 
       .hero__subheading {
         font-size: 24px;
-        font-weight: $semi-bold;
+        font-weight: $medium;
         color: rgba(white, 0.8);
         @include media-max($breakpoint-lg) {
           font-size: 20px;
@@ -473,10 +473,9 @@
           color: $cream;
           font-weight: $regular;
           font-size: 24px;
-          border: 2px solid $light-green;
-          border-radius: 8px;
-          backdrop-filter: blur(8px);
-          background-color: transparent;
+          border: 2px solid $dark-green;
+          border-radius: 4px;
+          background-color: rgba(0,0,0,0.5);
           box-shadow:
             inset 0 0 32px 0 $light-green,
             0 0 15px 0 rgba($light-green, 0.2);
@@ -516,7 +515,7 @@
               background-color: rgba(#848676, 0.6);
               box-shadow:
                 inset 0 0 48px 0 $light-green,
-                0 0 25px 4px rgba($light-green, 0.6);
+                0 0 25px 4px rgba($dark-green, 0.6);
               transform: translateY(-4px);
 
               .btn-arrow {
