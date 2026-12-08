@@ -1,0 +1,2 @@
+20:35:51 — onPageInitialized вызван
+20:37:44 — Message methods: __construct, subject, setSubject, to, from, cc, bcc, replyTo, text, html, attachFromPath, embedFromPath, reply_to, setFrom, setTo, getEmail

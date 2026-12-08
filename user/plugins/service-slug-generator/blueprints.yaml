@@ -1,0 +1,25 @@
+name: Service Slug Generator
+slug: service-slug-generator
+type: plugin
+version: 1.0.0
+description: "Автоматически генерирует slug для категорий услуг при сохранении страницы."
+icon: magic
+author:
+  name: Svetlana
+  email: dev.web.sites.me@gmail.com
+homepage: https://dev.promotion197.com/
+license: MIT
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Плагин включён
+      highlight: 1
+      default: 1
+      options:
+        1: Включён
+        0: Выключен
+      validate:
+        type: bool

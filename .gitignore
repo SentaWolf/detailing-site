@@ -1,0 +1,12 @@
+/cache/*
+!/cache/.gitkeep
+/logs/*
+!/logs/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+/backup/*
+!/backup/.gitkeep
+/vendor/
+/user/accounts/*.yaml
+.DS_Store
+Thumbs.db

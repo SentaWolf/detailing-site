@@ -1,0 +1,39 @@
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="{{ url('theme://assets/icons/favicon.svg') }}" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#a0b196" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#687069" media="(prefers-color-scheme: dark)" />
+
+<meta
+  name="description"
+  content="{{ page.header.meta_description ?: 'Профессиональный детейлинг и оклейка автомобилей полиуретановой плёнкой в Твери. Рейтинг 5.0 на Яндекс.Картах и 2ГИС. Гарантия качества.' }}"
+/>
+
+<script>
+  window.themeAssets = "{{ url('theme://assets') }}";
+  window.mapMarkerIcon = "{{ url('theme://assets/icons/logo.svg') }}";
+</script>
+
+<link
+  rel="preload"
+  href="{{ url('theme://assets/fonts/russo-one/russo-one-v18-cyrillic_latin-regular.woff2') }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+  fetchpriority="high"
+/>
+<link
+  rel="preload"
+  href="{{ url('theme://assets/fonts/montserrat/montserrat-v31-cyrillic_latin-600.woff2') }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+{# Preload критичных изображений #}
+<link rel="preload" href="{{ url('theme://assets/images/car.webp') }}" as="image" fetchpriority="high" />
+<link rel="preload" href="{{ url('theme://assets/icons/logo.svg') }}" as="image" type="image/svg+xml" fetchpriority="high" />
+
+<title>{{ page.title }} — Automania</title>
+
+<link rel="stylesheet" href="{{ url('theme://assets/css/main.css') }}" />

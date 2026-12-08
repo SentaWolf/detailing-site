@@ -1,0 +1,379 @@
+title: Главная
+"@extends":
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        hero:
+          type: tab
+          title: Hero
+          fields:
+            header.hero_hidden_title:
+              type: text
+              label: Скрытый заголовок (H1)
+              help: "Не виден на странице, но важен для SEO. Например: Профессиональный детейлинг и оклейка автомобилей в Твери"
+              default: "Профессиональный детейлинг и оклейка автомобилей в Твери"
+
+            header.hero_heading:
+              type: text
+              label: Главный заголовок
+              default: "Luxury car detailing"
+
+            header.hero_slogan:
+              type: text
+              label: Слоган
+              default: "броня, которую не видно. стиль, который заметят."
+
+            header.hero_subheading:
+              type: textarea
+              label: Подзаголовок
+              default: "Профессиональная оклейка и защита автомобилей полиуретаном премиум-класса."
+
+        advantages:
+          type: tab
+          title: Преимущества
+          fields:
+            header.advantages_heading:
+              type: text
+              label: Заголовок секции
+              default: "почему нам доверяют"
+
+            header.advantages_clue:
+              type: textarea
+              label: Подсказка
+              default: "Листайте карточки, чтобы узнать, как мы создаем безупречный вид вашего авто."
+
+            header.advantages_small_slides:
+              type: list
+              label: Слайды мини-карточки
+              help: "Слайды, которые автоматически листаются в маленькой карточке."
+              fields:
+                .text:
+                  type: text
+                  label: Текст слайда
+
+            header.advantages_main_slides:
+              type: list
+              label: Большие карточки
+              help: "Основные карточки преимуществ с изображением и заголовком."
+              fields:
+                .heading:
+                  type: text
+                  label: Заголовок
+                .image:
+                  type: file
+                  label: Изображение
+                  destination: "theme://assets/advantages"
+                .alt:
+                  type: text
+                  label: Alt-текст изображения
+                  help: "Например: Профессиональный подход"
+                .description:
+                  type: textarea
+                  label: Описание
+                  help: "Текст, который раскрывается в блоке справа."
+
+        portfolio:
+          type: tab
+          title: Портфолио
+          fields:
+            header.portfolio_title:
+              type: text
+              label: Заголовок секции
+              default: "Наши работы"
+
+            header.portfolio_cases:
+              type: list
+              label: Кейсы работ
+              help: "Добавляйте новые кейсы, меняйте порядок перетаскиванием."
+              fields:
+                .title:
+                  type: text
+                  label: Название кейса
+                .image_before:
+                  type: file
+                  label: Изображение «До»
+                  destination: "theme://assets/portfolio"
+                .alt_before:
+                  type: text
+                  label: Alt-текст для «До»
+                  help: "Например: До полировки — кузов с царапинами"
+                .image_after:
+                  type: file
+                  label: Изображение «После»
+                  destination: "theme://assets/portfolio"
+                .alt_after:
+                  type: text
+                  label: Alt-текст для «После»
+                  help: "Например: После полировки — зеркальный блеск"
+                .duration:
+                  type: text
+                  label: Срок работы
+                .price:
+                  type: text
+                  label: Стоимость
+                .works:
+                  type: textarea
+                  label: Выполненные работы
+                .extra_items:
+                  type: list
+                  label: Дополнительные пункты (до 5)
+                  help: "Необязательные пункты. Например: «Задача клиента», «Материалы и технологии»."
+                  fields:
+                    .label:
+                      type: text
+                      label: Заголовок пункта
+                    .value:
+                      type: textarea
+                      label: Текст пункта
+
+        services:
+          type: tab
+          title: Услуги
+          fields:
+            header.services_title:
+              type: text
+              label: Заголовок секции
+              default: "Каталог услуг"
+
+            header.services_categories:
+              type: list
+              label: Категории (табы)
+              help: >
+                Добавьте категории. Первая категория «Все» создаётся автоматически и здесь не нужна.
+                ВАЖНО: чтобы новая категория появилась в списке выбора при создании карточек услуг,
+                сохраните страницу и обновите её (F5).
+              fields:
+                .label:
+                  type: text
+                  label: Название категории
+                  help: "Например: Кузов, Салон, Мойка, Доп. услуги"
+
+            header.services_items:
+              type: list
+              label: Карточки услуг
+              fields:
+                .title:
+                  type: text
+                  label: Название услуги
+                .image:
+                  type: file
+                  label: Изображение
+                  destination: "theme://assets/services"
+                .alt:
+                  type: text
+                  label: Alt-текст изображения
+                  help: "Например: Оклейка кузова плёнкой"
+                .text:
+                  type: textarea
+                  label: Описание
+                .price:
+                  type: text
+                  label: Цена
+                .category:
+                  type: select
+                  label: Категория
+                  help: "Выберите категорию. Новые категории появляются после сохранения и обновления страницы."
+                  data-options@: '\Grav\Theme\DetailingTheme::getServiceCategories'
+
+        reviews:
+          type: tab
+          title: Отзывы
+          fields:
+            header.reviews_title:
+              type: text
+              label: Заголовок секции
+              default: "ЧЕСТНЫЙ РЕЙТИНГ НА КАРТАХ"
+
+            header.reviews_rate:
+              type: text
+              label: Значение рейтинга
+              help: "Например: 5.0"
+              default: "5.0"
+
+            header.reviews_amount:
+              type: text
+              label: Количество отзывов
+              help: "Например: 50"
+              default: "50"
+
+            header.reviews_yandex_link:
+              type: text
+              label: Ссылка на отзывы Яндекс.Карт
+              default: "https://yandex.ru"
+
+            header.reviews_2gis_link:
+              type: text
+              label: Ссылка на отзывы 2ГИС
+              default: "https://2gis.ru"
+
+            header.reviews_items:
+              type: list
+              label: Отзывы
+              help: "Добавляйте отзывы. Порядок в списке = порядок на сайте."
+              fields:
+                .author:
+                  type: text
+                  label: Имя автора
+                .rating:
+                  type: select
+                  label: Рейтинг
+                  default: 5
+                  options:
+                    5: 5 звёзд
+                    4: 4 звезды
+                    3: 3 звезды
+                    2: 2 звезды
+                    1: 1 звезда
+                .date:
+                  type: text
+                  label: Дата
+                  help: "В формате 2026-09-04"
+                .date_text:
+                  type: text
+                  label: Дата текстом
+                  help: "Например: 4 сентября"
+                .text:
+                  type: textarea
+                  label: Текст отзыва
+                  
+        gallery:
+          type: tab
+          title: Галерея
+          fields:
+            header.gallery_title:
+              type: text
+              label: Заголовок секции
+              default: 'галерея'
+        
+            header.gallery_cta:
+              type: textarea
+              label: Текст призыва к действию
+              default: 'Хотите, чтобы ваш автомобиль выглядел так же? Заполните форму ниже, и мы поможем рассчитать стоимость работ.'
+        
+            header.gallery_items:
+              type: list
+              label: Изображения галереи
+              fields:
+                .image:
+                  type: file
+                  label: Изображение
+                  destination: 'theme://assets/gallery'
+                .caption:
+                  type: text
+                  label: Подпись (для data-caption)
+                .alt:
+                  type: text
+                  label: Alt-текст
+
+        contacts:
+          type: tab
+          title: Контакты
+          fields:
+            header.contacts_schedule:
+              type: text
+              label: График работы (видимый текст)
+              help: "Например: Ежедневно с 10:00 до 20:00"
+              default: "Ежедневно с 10:00 до 20:00"
+
+            header.contacts_schedule_datetime:
+              type: text
+              label: График работы (для поисковиков)
+              help: "Формат Schema.org: Mo-Su 10:00-20:00. Не влияет на внешний вид, важно для SEO."
+              default: "Mo-Su 10:00-20:00"
+
+            header.contacts_phone:
+              type: text
+              label: Телефон (отображаемый)
+              default: "+7-904-004-77-44"
+
+            header.contacts_email:
+              type: text
+              label: Email
+              default: "info@post-address.ru"
+
+            header.contacts_extra:
+              type: list
+              label: Дополнительные контакты (до 3)
+              help: "Например: мессенджеры, адрес, доп. телефон. Отображаются после email."
+              fields:
+                .label:
+                  type: text
+                  label: Подпись
+                  help: "Например: WhatsApp"
+                .value:
+                  type: text
+                  label: Ссылка или текст
+                  help: "Можно указать ссылку (https://...) или просто текст"
+
+            header.contacts_telegram_link:
+              type: text
+              label: Ссылка Telegram
+              default: "#"
+
+            header.contacts_max_link:
+              type: text
+              label: Ссылка MAX
+              default: "#"
+
+            header.contacts_vk_link:
+              type: text
+              label: Ссылка ВКонтакте
+              default: "#"
+
+            header.contacts_whatsapp_link:
+              type: text
+              label: Ссылка WhatsApp
+              default: "#"
+
+            header.contacts_yandex_link:
+              type: text
+              label: Ссылка Яндекс.Карты
+              default: "#"
+
+        map:
+          type: tab
+          title: Карта
+          fields:
+            header.map_address:
+              type: text
+              label: Адрес (видимый текст)
+              default: "Тверь, Промышленный пр., 1"
+
+            header.map_link:
+              type: text
+              label: Ссылка на Яндекс.Карты
+              help: "Например: https://yandex.ru/maps/-/CTX1U0kH"
+              default: "https://yandex.ru/maps/-/CTX1U0kH"
+
+            header.map_lat:
+              type: text
+              label: Широта (latitude)
+              help: "Например: 56.827823. Найти можно на Яндекс.Картах, кликнув по точке правой кнопкой."
+              default: "56.827823"
+
+            header.map_lng:
+              type: text
+              label: Долгота (longitude)
+              help: "Например: 35.931758."
+              default: "35.931758"
+
+        footer:
+          type: tab
+          title: Футер
+          fields:
+            header.footer_company:
+              type: text
+              label: Название компании
+              default: "AutoMania"
+
+            header.footer_year:
+              type: text
+              label: Год в копирайте
+              help: "Оставьте пустым — подставится текущий год автоматически."
+              default: ""

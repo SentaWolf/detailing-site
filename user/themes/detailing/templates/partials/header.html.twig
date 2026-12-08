@@ -1,0 +1,97 @@
+<div class="header-sticky-wrapper">
+  <header class="header">
+    <div class="header__container">
+      <a class="header__logo" href="{{ base_url }}">
+        <img
+          src="{{ url('theme://assets/icons/logo.svg') }}"
+          alt="AutoMania — детейлинг автомобилей в Твери"
+          width="48"
+          height="48"
+        />
+      </a>
+
+      <nav class="header__nav" aria-label="Главное меню">
+        <ul class="header__menu">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ base_url }}/#servicesSection">Услуги</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ base_url }}/#reviewsSection">Отзывы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cream" href="{{ base_url }}/#contactsFormSection">Контакты</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ base_url }}/#advantagesSection">О нас</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ base_url }}/#portfolioSection">Портфолио</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link cream" href="{{ base_url }}/#gallerySection">Галерея</a>
+          </li>
+
+          <li class="nav-item nav-item--trigger">
+            <button
+              class="header__menu-trigger header__menu-trigger--opened"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+            >
+              МЕНЮ
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <a
+        class="header__btn"
+        href="https://yandex.ru/maps/?rtext=~56.828215,35.931806&rtt=mt"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-scroll-to="#contactsMapSection"
+        aria-label="Как доехать — открыть маршрут в Яндекс.Картах"
+      >
+        <img
+          class="header__btn-icon"
+          src="{{ url('theme://assets/icons/routeIcon.svg') }}"
+          alt=""
+          aria-hidden="true"
+          width="22px"
+          height="24px"
+        />
+        <span class="header__btn-text">Как доехать</span>
+      </a>
+    </div>
+
+    <div class="mobile-menu no-scrollbar" id="mobileMenu">
+      <nav class="header__nav--mobile" aria-label="Мобильное меню">
+        <ul class="header__menu--mobile">
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#servicesSection">Услуги</a>
+          </li>
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#reviewsSection">Отзывы</a>
+          </li>
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#contactsFormSection">Контакты</a>
+          </li>
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#advantagesSection">О нас</a>
+          </li>
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#portfolioSection">Портфолио</a>
+          </li>
+          <li class="nav-item--mobile">
+            <a class="nav-link--mobile" href="{{ base_url }}/#gallerySection">Галерея</a>
+          </li>
+        </ul>
+      </nav>
+      <button
+        class="mobile-menu__close"
+        type="button"
+        aria-label="Закрыть меню"
+      ></button>
+    </div>
+  </header>
+</div>

@@ -1,0 +1,24 @@
+<footer class="footer">
+  <div class="footer__container">
+    <p class="footer__copy">
+      &copy;
+      {{ page.header.footer_year ?: "now"|date("Y") }}
+      {{ page.header.footer_company ?: 'AutoMania' }}. Все права защищены.
+    </p>
+
+    <a class="footer__policy" href="{{ base_url }}/privacy">
+      Политика конфиденциальности
+    </a>
+
+    <p class="footer__developer">
+      Разработка сайта:
+      <a
+        href="https://your-portfolio-or-vk.com"
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+      >
+        Светлана Волкова
+      </a>
+    </p>
+  </div>
+</footer>

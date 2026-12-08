@@ -1,0 +1,17 @@
+<div class="contacts-map" id="contactsMapSection">
+  <address class="contacts-map__address">
+    <a
+      href="{{ page.header.map_link ?: 'https://yandex.ru/maps/-/CTX1U0kH' }}"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      aria-label="Яндекс.Карты"
+      >{{ page.header.map_address ?: 'Тверь, Промышленный пр., 1' }}</a
+    >
+  </address>
+  <div
+    class="contacts-map__map"
+    id="servicesMap"
+    data-lat="{{ page.header.map_lat ?: '56.827823' }}"
+    data-lng="{{ page.header.map_lng ?: '35.931758' }}"
+  ></div>
+</div>

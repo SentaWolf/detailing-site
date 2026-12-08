@@ -1,0 +1,458 @@
+<section
+  class="portfolio"
+  id="portfolioSection"
+  aria-labelledby="portfolioTitle"
+>
+  <div class="portfolio__container">
+    <h2
+      class="portfolio__title"
+      id="portfolioTitle"
+      data-text="{{ page.header.portfolio_title ?: 'Наши работы' }}"
+    >
+      {{ page.header.portfolio_title ?: 'Наши работы' }}
+    </h2>
+
+    <div class="portfolio__slider">
+      <div class="portfolio__track">
+        {% if page.header.portfolio_cases %}
+          {% for case in page.header.portfolio_cases %}
+            <article class="portfolio__slide" data-case-id="{{ loop.index }}">
+              <div class="portfolio__media">
+                <div class="portfolio__toggle">
+                  <button
+                    class="portfolio__toggle-btn is-active"
+                    type="button"
+                    data-type="before"
+                  >
+                    до
+                  </button>
+                  <button
+                    class="portfolio__toggle-btn"
+                    type="button"
+                    data-type="after"
+                  >
+                    после
+                  </button>
+                </div>
+
+                <div class="portfolio__image-wrap">
+                  <div
+                    class="portfolio__image-container portfolio__image-container--before"
+                  >
+                    {% if case.image_before %}
+                      {% set img_before = case.image_before|first %}
+                      <img
+                        src="{{ url(img_before.path) }}"
+                        alt="{{ case.alt_before ?: 'До' }}"
+                        class="portfolio__image portfolio__image--before"
+                        loading="lazy"
+                      />
+                    {% endif %}
+                  </div>
+                  <div
+                    class="portfolio__image-container portfolio__image-container--after"
+                  >
+                    {% if case.image_after %}
+                      {% set img_after = case.image_after|first %}
+                      <img
+                        src="{{ url(img_after.path) }}"
+                        alt="{{ case.alt_after ?: 'После' }}"
+                        class="portfolio__image portfolio__image--after"
+                        loading="lazy"
+                      />
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="portfolio__info">
+                <div class="portfolio__info-content">
+                  <h3 class="portfolio__info-title">{{ case.title }}</h3>
+
+                  <ul class="portfolio__meta-list">
+                    {% if case.duration %}
+                      <li class="portfolio__meta-item">
+                        <b class="portfolio__meta-label">Срок работы:</b>
+                        <span class="portfolio__meta-value">{{ case.duration }}</span>
+                      </li>
+                    {% endif %}
+
+                    {% if case.price %}
+                      <li class="portfolio__meta-item">
+                        <b class="portfolio__meta-label">Стоимость:</b>
+                        <span class="portfolio__meta-value">{{ case.price }}</span>
+                      </li>
+                    {% endif %}
+
+                    {% if case.works %}
+                      <li class="portfolio__meta-item portfolio__meta-item--text-block">
+                        <strong class="portfolio__meta-label">Выполненные работы:</strong>
+                        <p class="portfolio__desc-text">{{ case.works }}</p>
+                      </li>
+                    {% endif %}
+
+                    {% if case.extra_items %}
+                      {% for item in case.extra_items|slice(0, 5) %}
+                        {% if item.label and item.value %}
+                          <li class="portfolio__meta-item">
+                            <b class="portfolio__meta-label">{{ item.label }}:</b>
+                            <span class="portfolio__meta-value">{{ item.value }}</span>
+                          </li>
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+                  </ul>
+
+                  <button class="portfolio__more-btn" type="button">
+                    подробнее →
+                  </button>
+                </div>
+              </div>
+
+              <button
+                class="portfolio__btn-show-more"
+                type="button"
+                aria-label="Показать детали кейса"
+              ></button>
+            </article>
+          {% endfor %}
+        {% else %}
+          {# Fallback-карточки на случай, если в админке ничего не заполнено #}
+          <article class="portfolio__slide" data-case-id="1">
+            <div class="portfolio__media">
+              <div class="portfolio__toggle">
+                <button
+                  class="portfolio__toggle-btn is-active"
+                  type="button"
+                  data-type="before"
+                >
+                  до
+                </button>
+                <button
+                  class="portfolio__toggle-btn"
+                  type="button"
+                  data-type="after"
+                >
+                  после
+                </button>
+              </div>
+
+              <div class="portfolio__image-wrap">
+                <div
+                  class="portfolio__image-container portfolio__image-container--before"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio1-before.webp') }}"
+                    alt="До"
+                    class="portfolio__image portfolio__image--before"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="portfolio__image-container portfolio__image-container--after"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio1-after.webp') }}"
+                    alt="После"
+                    class="portfolio__image portfolio__image--after"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="portfolio__info">
+              <div class="portfolio__info-content">
+                <h3 class="portfolio__info-title">
+                  Комплексная защита нового автомобиля BMW X7
+                </h3>
+
+                <ul class="portfolio__meta-list">
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Срок работы:</b>
+                    <span class="portfolio__meta-value">3 дня</span>
+                  </li>
+
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Стоимость:</b>
+                    <span class="portfolio__meta-value">145 000 ₽</span>
+                  </li>
+
+                  <li
+                    class="portfolio__meta-item portfolio__meta-item--text-block"
+                  >
+                    <strong class="portfolio__meta-label"
+                      >Выполненные работы:</strong
+                    >
+                    <p class="portfolio__desc-text">
+                      Детейлинг-мойка кузова и подвески по трехфазной
+                      технологии. Мягкая антиголограммная полировка
+                      лакокрасочного покрытия. Оклейка передней части
+                      автомобиля глянцевой полиуретановой пленкой (бампер,
+                      капот, крылья, оптика, зеркала). Нанесение двух слоев
+                      керамического покрытия на неоклеенные элементы
+                      кузова. Обработка стекол составом «Антидождь» по
+                      кругу. Консервация наружного пластика и хромированных
+                      деталей.
+                    </p>
+                  </li>
+                  
+                  <li class="portfolio__meta-item">
+                      <b class="portfolio__meta-label">Задача клиента:</b>
+                      <span class="portfolio__meta-value"
+                        >Защитить кузов абсолютно нового автомобиля из
+                        автосалона от сколов, царапин и воздействия дорожных
+                        реагентов перед началом активной эксплуатации, сохранив
+                        заводской глянец.</span
+                      >
+                    </li>
+
+                    <li class="portfolio__meta-item">
+                      <b class="portfolio__meta-label"
+                        >Материалы и технологии:</b
+                      >
+                      <span class="portfolio__meta-value"
+                        >Антигравийная полиуретановая пленка SunTek PPF Ultra
+                        (США) толщиной 200 микрон с функцией самовосстановления
+                        царапин.Керамический состав Ceramic Pro 9H.Гидрофобное
+                        покрытие для стекол Ultra Glaco.</span
+                      >
+                    </li>
+
+                    <li class="portfolio__meta-item">
+                      <b class="portfolio__meta-label"
+                        >Предоставленная гарантия:</b
+                      >
+                      <span class="portfolio__meta-value"
+                        >5 лет на полиуретановое покрытие (от пожелтения,
+                        растрескивания и отслоения).2 года на гидрофобные
+                        свойства керамического состава при условии правильного
+                        ухода.</span
+                      >
+                    </li>
+                </ul>
+
+                <button class="portfolio__more-btn" type="button">
+                  подробнее →
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="portfolio__btn-show-more"
+              type="button"
+              aria-label="Показать детали кейса"
+            ></button>
+          </article>
+
+          <article class="portfolio__slide" data-case-id="2">
+            <div class="portfolio__media">
+              <div class="portfolio__toggle">
+                <button
+                  class="portfolio__toggle-btn is-active"
+                  type="button"
+                  data-type="before"
+                >
+                  до
+                </button>
+                <button
+                  class="portfolio__toggle-btn"
+                  type="button"
+                  data-type="after"
+                >
+                  после
+                </button>
+              </div>
+
+              <div class="portfolio__image-wrap">
+                <div
+                  class="portfolio__image-container portfolio__image-container--before"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio2-before.webp') }}"
+                    alt="До"
+                    class="portfolio__image portfolio__image--before"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="portfolio__image-container portfolio__image-container--after"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio2-after.webp') }}"
+                    alt="После"
+                    class="portfolio__image portfolio__image--after"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="portfolio__info">
+              <div class="portfolio__info-content">
+                <h3 class="portfolio__info-title">
+                  Полное восстановление Mercedes-Benz E-Class
+                </h3>
+
+                <ul class="portfolio__meta-list">
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Срок работы:</b>
+                    <span class="portfolio__meta-value">4 дня</span>
+                  </li>
+
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Стоимость:</b>
+                    <span class="portfolio__meta-value">85 000 ₽</span>
+                  </li>
+
+                  <li
+                    class="portfolio__meta-item portfolio__meta-item--text-block"
+                  >
+                    <strong class="portfolio__meta-label"
+                      >Выполненные работы:</strong
+                    >
+                    <p class="portfolio__desc-text">
+                      Глубокая очистка кузова от битума, металлических
+                      вкраплений и водного камня. Абразивная трехшаговая
+                      полировка кузова с устранением 90%
+                      царапин. Детейлинг-химчистка салона со снятием сидений
+                      и разбором элементов. Очистка текстиля и ковролина
+                      моющим пылесосом-экстрактором. Очистка кожи мягкой
+                      щеткой и покрытие защитным крем-кондиционером.
+                      Озонирование салона для полного уничтожения бактерий и
+                      запахов. Нанесение кварцевого защитного состава на
+                      кузов.
+                    </p>
+                  </li>
+                </ul>
+
+                <button class="portfolio__more-btn" type="button">
+                  подробнее →
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="portfolio__btn-show-more"
+              type="button"
+              aria-label="Показать детали кейса"
+            ></button>
+          </article>
+
+          <article class="portfolio__slide" data-case-id="3">
+            <div class="portfolio__media">
+              <div class="portfolio__toggle">
+                <button
+                  class="portfolio__toggle-btn is-active"
+                  type="button"
+                  data-type="before"
+                >
+                  до
+                </button>
+                <button
+                  class="portfolio__toggle-btn"
+                  type="button"
+                  data-type="after"
+                >
+                  после
+                </button>
+              </div>
+
+              <div class="portfolio__image-wrap">
+                <div
+                  class="portfolio__image-container portfolio__image-container--before"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio3-before.webp') }}"
+                    alt="До"
+                    class="portfolio__image portfolio__image--before"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="portfolio__image-container portfolio__image-container--after"
+                >
+                  <img
+                    src="{{ url('theme://assets/portfolio/portfolio3-after.webp') }}"
+                    alt="После"
+                    class="portfolio__image portfolio__image--after"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="portfolio__info">
+              <div class="portfolio__info-content">
+                <h3 class="portfolio__info-title">
+                  Предпродажный детейлинг-комплекс Audi A4
+                </h3>
+
+                <ul class="portfolio__meta-list">
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Срок работы:</b>
+                    <span class="portfolio__meta-value">1 день</span>
+                  </li>
+
+                  <li class="portfolio__meta-item">
+                    <b class="portfolio__meta-label">Стоимость:</b>
+                    <span class="portfolio__meta-value">35 000 ₽</span>
+                  </li>
+
+                  <li
+                    class="portfolio__meta-item portfolio__meta-item--text-block"
+                  >
+                    <strong class="portfolio__meta-label"
+                      >Выполненные работы:</strong
+                    >
+                    <p class="portfolio__desc-text">
+                      Экспресс-полировка кузова для предания глубокого блеска
+                      и маскировки мелких рисок. Легкая химчистка сидений и
+                      напольного покрытия. Детейлинг-очистка подкапотного
+                      пространства диэлектрическим гелем. Консервация
+                      двигателя и навесного оборудования термостойким
+                      составом. Полировка передней и задней оптики. Чернение
+                      резины и глубокая очистка колесных дисков от колодочной
+                      пыли.
+                    </p>
+                  </li>
+                </ul>
+
+                <button class="portfolio__more-btn" type="button">
+                  подробнее →
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="portfolio__btn-show-more"
+              type="button"
+              aria-label="Показать детали кейса"
+            ></button>
+          </article>
+        {% endif %}
+      </div>
+
+      <div class="portfolio__nav">
+        <button
+          class="portfolio__arrow-btn portfolio__arrow-btn--right next"
+          type="button"
+          aria-label="Следующий кейс"
+        ></button>
+        <button
+          class="portfolio__arrow-btn portfolio__arrow-btn--left prev"
+          type="button"
+          aria-label="Предыдущий кейс"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="portfolio__light-ambient"
+    id="portfolioLight"
+    aria-hidden="true"
+  >
+    <div class="portfolio__light-ambient__wheel" id="lightWheel"></div>
+  </div>
+</section>

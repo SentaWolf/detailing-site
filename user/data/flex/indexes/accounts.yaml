@@ -1,0 +1,14 @@
+version: '1.2'
+timestamp: 1789267398
+count: 2
+index:
+  boss:
+    storage_key: boss
+    storage_timestamp: 1789264663
+    key: boss
+    email: client@gmail.com
+  svetlana:
+    storage_key: svetlana
+    storage_timestamp: 1789267368
+    key: svetlana
+    email: dev.web.sites.me@gmail.com

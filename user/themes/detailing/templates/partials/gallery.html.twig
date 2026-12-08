@@ -1,0 +1,81 @@
+<section class="gallery" id="gallerySection" aria-labelledby="galleryTitle">
+  <div
+    class="equalizer equalizer--bottom"
+    id="galleryEqualizerAmbient"
+    aria-hidden="true"
+  >
+    <div class="equalizer__track" id="galleryEqualizerTrack"></div>
+  </div>
+
+  <div class="gallery__container">
+    <div class="gallery__header">
+      <h2
+        class="gallery__title"
+        id="galleryTitle"
+        data-text="{{ page.header.gallery_title ?: 'галерея' }}"
+      >
+        {{ page.header.gallery_title ?: 'галерея' }}
+      </h2>
+
+      <div class="gallery__nav">
+        <button
+          class="gallery__arrow-btn gallery__arrow-btn--left prev"
+          type="button"
+          aria-label="Предыдущий слайд"
+        ></button>
+        <button
+          class="gallery__arrow-btn gallery__arrow-btn--right next"
+          type="button"
+          aria-label="Следующий слайд"
+        ></button>
+      </div>
+    </div>
+
+    <div class="gallery__slider">
+      <div class="gallery__track">
+        {% if page.header.gallery_items %}
+          {% for item in page.header.gallery_items %}
+            <article class="gallery__card" data-caption="{{ item.caption }}">
+              <figure class="gallery__thumb-wrap">
+                {% if item.image %}
+                  {% set img = item.image|first %}
+                  <img
+                    src="{{ url(img.path) }}"
+                    alt="{{ item.alt ?: item.caption }}"
+                    class="gallery__img"
+                    loading="lazy"
+                  />
+                {% endif %}
+                <div class="gallery__overlay" aria-hidden="true"></div>
+              </figure>
+            </article>
+          {% endfor %}
+        {% else %}
+          {# Fallback-карточки, если в админке ничего не заполнено #}
+          {% for i in 1..9 %}
+            <article
+              class="gallery__card"
+              data-caption="Нанесение премиальной защитной полиуретановой плёнки на капот Porsche"
+            >
+              <figure class="gallery__thumb-wrap">
+                <img
+                  src="{{ url('theme://assets/gallery/gallery' ~ i ~ '.webp') }}"
+                  alt="Защитная оклейка автомобиля"
+                  class="gallery__img"
+                  loading="lazy"
+                />
+                <div class="gallery__overlay" aria-hidden="true"></div>
+              </figure>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="gallery__call-to-action">
+      <p>
+        {{ page.header.gallery_cta ?: 'Хотите, чтобы ваш автомобиль выглядел так же? Заполните форму ниже, и мы поможем рассчитать стоимость работ.' }}
+      </p>
+    </div>
+  </div>
+</section>

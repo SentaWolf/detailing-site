@@ -1,0 +1,195 @@
+<section class="advantages" id="advantagesSection">
+  <div class="advantages__container">
+    <div class="advantages__static">
+      <div class="advantages__greeting">
+        <h2
+  class="advantages__heading"
+  data-text="{{ page.header.advantages_heading ?: 'почему нам доверяют' }}"
+>
+  {{ page.header.advantages_heading ?: 'почему нам доверяют' }}
+</h2>
+        <p class="advantages__clue">
+  {{ page.header.advantages_clue ?: 'Листайте карточки, чтобы узнать, как мы создаем безупречный вид вашего авто.' }}
+</p>
+      </div>
+      <div class="card-small">
+        <div class="card-small__outer">
+          <h2 class="card-small__heading">Студия в цифрах</h2>
+          <div class="card-small__inner">
+            <div class="card-small__icon"></div>
+            <div class="card-small__content">
+              <div class="card-small__track">
+  {% if page.header.advantages_small_slides %}
+    {% for slide in page.header.advantages_small_slides %}
+      <div class="card-small__slide">
+        <h3 class="card-small__text">{{ slide.text }}</h3>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card-small__slide">
+      <h3 class="card-small__text">Рейтинг 5.0★ в Яндекс.Картах и 2ГИС</h3>
+    </div>
+    <div class="card-small__slide">
+      <h3 class="card-small__text">Победитель премии "Хорошее место 2026"</h3>
+    </div>
+    <div class="card-small__slide">
+      <h3 class="card-small__text">Официальный дилер пленок SunTek и Quantum</h3>
+    </div>
+    <div class="card-small__slide">
+      <h3 class="card-small__text">Премиальная эко-химия Koch Chemie</h3>
+    </div>
+  {% endif %}
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="advantages__dinamic">
+      <div class="card-main">
+        {% if page.header.advantages_main_slides %}
+  {% for slide in page.header.advantages_main_slides %}
+    <div class="card-main__slide">
+      <h3 class="card-main__heading">{{ slide.heading }}</h3>
+      {% if slide.image %}
+      {% set img = slide.image|first %}
+        <img
+          src="{{ img.url }}"
+          alt="{{ slide.alt ?: slide.heading }}"
+          class="card-main__image"
+          loading="lazy"
+        />
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card-main__slide">
+    <h3 class="card-main__heading">Профессиональный подход</h3>
+    <img
+      src="{{ url('theme://assets/advantages/advantages1-professional-approach.webp') }}"
+      alt="Детейлинг"
+      class="card-main__image"
+      loading="lazy"
+    />
+  </div>
+  <div class="card-main__slide">
+    <h3 class="card-main__heading">Премиум материалы</h3>
+    <img
+      src="{{ url('theme://assets/advantages/advantages2-premium-materials.webp') }}"
+      alt="Детейлинг"
+      class="card-main__image"
+      loading="lazy"
+    />
+  </div>
+  <div class="card-main__slide">
+    <h3 class="card-main__heading">Гарантия качества</h3>
+    <img
+      src="{{ url('theme://assets/advantages/advantages3-quality-garanty.webp') }}"
+      alt="Детейлинг"
+      class="card-main__image"
+      loading="lazy"
+    />
+  </div>
+  <div class="card-main__slide">
+    <h3 class="card-main__heading">Комфорт для вас</h3>
+    <img
+      src="{{ url('theme://assets/advantages/advantages4-comfort.webp') }}"
+      alt="Детейлинг"
+      class="card-main__image"
+      loading="lazy"
+    />
+  </div>
+{% endif %}
+
+        <div class="card-main__nav">
+          <button
+            class="card-main__btn prev"
+            type="button"
+            aria-label="Назад"
+          ></button>
+          <button
+            class="card-main__btn next"
+            type="button"
+            aria-label="Вперед"
+          ></button>
+        </div>
+      </div>
+      <button class="advantages__btn-show-more" aria-label="Показать описание преимущества"></button>
+
+      <div class="card-desc">
+      {% if page.header.advantages_main_slides %}
+    {% for slide in page.header.advantages_main_slides %}
+      <div class="card-desc__slider" data-id="{{ loop.index }}">
+        <div class="card-desc__content">
+          <p class="card-desc__text">
+            {{ slide.description ?: 'Описание ещё не заполнено.' }}
+          </p>
+          <button class="card-desc__btn">читать полностью →</button>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+        <div class="card-desc__slider" data-id="1">
+          <div class="card-desc__content">
+            <p class="card-desc__text">
+              Каждый автомобиль уникален, поэтому мы не используем шаблонных
+              решений. Наша команда состоит из сертифицированных мастеров с
+              многолетним опытом, которые детально разбираются в тонкостях
+              ухода за любыми типами лакокрасочных покрытий и материалов
+              отделки. Мы тщательно оцениваем состояние поверхностей перед
+              началом работ, подбираем оптимальные технологические карты и
+              строго соблюдаем регламенты на каждом этапе. Доверяя нам свой
+              автомобиль, вы получаете экспертный уровень исполнения,
+              глубокое понимание дела и безупречный результат, который
+              превзойдет ваши ожидания.
+            </p>
+            <button class="card-desc__btn">читать полностью →</button>
+          </div>
+        </div>
+
+        <div class="card-desc__slider" data-id="2">
+          <div class="card-desc__content">
+            <p class="card-desc__text">
+              Мы используем только сертифицированную химию, составы и
+              защитные покрытия от ведущих мировых брендов. Все продукты
+              проходят строгий внутренний контроль качества и безопасности
+              для поверхностей автомобиля. Это гарантирует максимальную
+              стойкость эффекта, глубокий блеск и надежную защиту вашего
+              автомобиля в любых условиях эксплуатации.
+            </p>
+            <button class="card-desc__btn">читать полностью →</button>
+          </div>
+        </div>
+
+        <div class="card-desc__slider" data-id="3">
+          <div class="card-desc__content">
+            <p class="card-desc__text">
+              Мы полностью уверены в мастерстве наших специалистов и
+              надежности используемых технологий. На все виды выполненных
+              работ и нанесенных защитных покрытий предоставляется
+              официальная гарантия. Перед сдачей автомобиля владельцу каждый
+              элемент проходит строгий контроль качества, что исключает
+              любые недоработки и гарантирует безупречный результат.
+            </p>
+            <button class="card-desc__btn">читать полностью →</button>
+          </div>
+        </div>
+
+        <div class="card-desc__slider" data-id="4">
+          <div class="card-desc__content">
+            <p class="card-desc__text">
+              Мы ценим ваше время и делаем посещение студии максимально приятным. Пока мастера работают с автомобилем, вы можете отдохнуть в уютной лаунж-зоне с ароматным кофе и стабильным Wi-Fi. Для вашего спокойствия мы держим связь на каждом этапе и отправляем подробные фото- и видеоотчеты о ходе работ, а также при необходимости поможем организовать трансфер.
+            </p>
+            <button class="card-desc__btn">читать полностью →</button>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="advantages__bubbles-ambient"
+    id="advantagesBubblesAmbient"
+  ></div>
+</section>

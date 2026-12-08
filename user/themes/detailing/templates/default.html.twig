@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% include 'partials/head.html.twig' %}
+</head>
+<body>
+    {% include 'partials/header.html.twig' %}
+    {% include 'partials/hero.html.twig' %}
+    {% include 'partials/advantages.html.twig' %}
+    {% include 'partials/portfolio.html.twig' %}
+    {% include 'partials/services.html.twig' %}
+    {% include 'partials/reviews.html.twig' %}
+    {% include 'partials/gallery.html.twig' %}
+    {% include 'partials/contacts.html.twig' %}
+    {% include 'partials/contacts-map.html.twig' %}
+    {% include 'partials/footer.html.twig' %}
+    {% include 'partials/popups.html.twig' %}
+    
+    {{ assets.js('bottom').html|raw }}
+
+    <script src="{{ url('theme://assets/js/main.js') }}" type="module"></script>
+</body>
+</html>

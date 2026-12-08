@@ -1,0 +1,37 @@
+name: Contact Form
+slug: contact-form
+type: plugin
+version: 1.0.0
+description: "Принимает POST-запросы с формы обратной связи и отправляет их на почту через плагин Email."
+icon: envelope
+author:
+  name: Svetlana
+  email: svetlana@example.com
+homepage: https://automania.local
+license: MIT
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Плагин включён
+      highlight: 1
+      default: 1
+      options:
+        1: Включён
+        0: Выключен
+      validate:
+        type: bool
+
+    endpoint:
+      type: text
+      label: URL endpoint для приёма формы
+      help: "По умолчанию /contact-form. Этот же адрес должен быть в action у формы."
+      default: "/contact-form"
+
+    recipient_email:
+      type: email
+      label: Email получателя заявок
+      help: "Если пусто — берётся из настроек плагина Email."
+      default: ""

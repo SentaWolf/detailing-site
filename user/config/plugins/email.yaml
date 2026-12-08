@@ -1,0 +1,12 @@
+from: request@promotion197.com
+to: dev.web.sites.me@gmail.com
+mailer:
+  engine: smtp
+  smtp:
+    server: smtp.beget.com
+    port: '465'
+    encryption: ssl
+    user: request@promotion197.com
+debug: true
+reply_to: request@promotion197.com
+body: "Новая заявка с сайта!\n\nИмя: {{ form.value.name }}\nТелефон: {{ form.value.phone }}"

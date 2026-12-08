@@ -1,0 +1,12 @@
+name: AutoMania Detailing Theme
+slug: detailing
+version: 1.0.0
+description: "Эксклюзивная премиум-тема для детейлинг-центра. Разработана на чистом HTML/CSS/Twig без лишнего мусора."
+icon: paint-brush
+author:
+  name: Svetlana
+  email: dev.web.sites.me@gmail.com
+homepage: https://dev.promotion197.com/
+keywords: "detailing, luxury, car, tuning, twig, theme"
+bugs: https://github.com/SentaWolf
+license: MIT

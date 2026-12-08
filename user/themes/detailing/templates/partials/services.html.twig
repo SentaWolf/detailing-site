@@ -1,0 +1,359 @@
+<section
+  class="services"
+  id="servicesSection"
+  aria-labelledby="servicesTitle"
+>
+  <div class="services__overlay" aria-hidden="true"></div>
+
+  <div
+    class="equalizer equalizer--bottom"
+    id="servicesEqualizerAmbient"
+    aria-hidden="true"
+  >
+    <div class="equalizer__track" id="servicesEqualizerTrack"></div>
+  </div>
+
+  <div class="services__container">
+    <div class="services__header">
+      <h2
+        class="services__title"
+        id="servicesTitle"
+        data-text="{{ page.header.services_title ?: 'Каталог услуг' }}"
+      >
+        {{ page.header.services_title ?: 'Каталог услуг' }}
+      </h2>
+
+      <div class="services__nav">
+        <button
+          class="services__arrow-btn services__arrow-btn--left prev"
+          type="button"
+          aria-label="Предыдущий слайд"
+        ></button>
+        <button
+          class="services__arrow-btn services__arrow-btn--right next"
+          type="button"
+          aria-label="Следующий слайд"
+        ></button>
+      </div>
+    </div>
+
+    <div
+      class="services__tabs"
+      role="tablist"
+      aria-label="Категории детейлинг-услуг"
+    >
+      <button
+        class="services__tab-btn is-active"
+        id="tab-all"
+        data-filter="all"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="servicesPanel"
+      >
+        Все
+      </button>
+
+      {% if page.header.services_categories %}
+        {% for cat in page.header.services_categories %}
+          <button
+            class="services__tab-btn"
+            id="tab-{{ cat.slug }}"
+            data-filter="{{ cat.slug }}"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="servicesPanel"
+          >
+            {{ cat.label }}
+          </button>
+        {% endfor %}
+      {% else %}
+        <button
+          class="services__tab-btn"
+          id="tab-body"
+          data-filter="кузов"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="servicesPanel"
+        >
+          Кузов
+        </button>
+        <button
+          class="services__tab-btn"
+          id="tab-interior"
+          data-filter="салон"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="servicesPanel"
+        >
+          Салон
+        </button>
+        <button
+          class="services__tab-btn"
+          id="tab-wash"
+          data-filter="мойка"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="servicesPanel"
+        >
+          Мойка
+        </button>
+        <button
+          class="services__tab-btn"
+          id="tab-extra"
+          data-filter="доп-услуги"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="servicesPanel"
+        >
+          Доп. услуги
+        </button>
+      {% endif %}
+    </div>
+
+    <div
+      class="services__slider"
+      id="servicesPanel"
+      role="tabpanel"
+      aria-labelledby="tab-all"
+    >
+      <div class="services__track">
+        {% if page.header.services_items %}
+          {% for item in page.header.services_items %}
+            <article class="services__card" data-category="{{ item.category }}">
+              <div class="services__card-image-wrap">
+                {% if item.image %}
+                {% set img = item.image|first %}
+                  <img
+                    src="{{ img.url }}"
+                    alt="{{ item.alt ?: item.title }}"
+                    class="services__card-image"
+                    loading="lazy"
+                  />
+                {% endif %}
+              </div>
+              <h3 class="services__card-title">{{ item.title }}</h3>
+              <p class="services__card-text">{{ item.text }}</p>
+              <div class="services__card-price">
+                <span class="services__price-text">{{ item.price }}</span>
+              </div>
+              <button class="services__card-more-btn" type="button">
+                подробнее →
+              </button>
+            </article>
+          {% endfor %}
+        {% else %}
+          <article class="services__card" data-category="кузов">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services1.webp') }}"
+                alt="Защитная оклейка кузова автомобиля полиуретановой плёнкой"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Оклейка кузова плёнкой</h3>
+            <p class="services__card-text">
+              Профессиональная защита лакокрасочного покрытия от сколов,
+              царапин и гравия. Используем премиальный глянцевый и матовый
+              полиуретан.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 12 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="кузов">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services2.webp') }}"
+                alt="Керамическое покрытие кузова автомобиля"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Керамическое покрытие</h3>
+            <p class="services__card-text">
+              Нанесение составов кварцевой защиты. Обеспечивает зеркальный
+              блеск, мощный гидрофобный эффект и защиту от реагентов.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 18 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="кузов">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services3.webp') }}"
+                alt="Абразивная полировка кузова автомобиля"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Абразивная полировка кузова</h3>
+            <p class="services__card-text">
+              Глубокое устранение мелких царапин, потертостей, паутинки от
+              моек и помутнений лака. Возвращает авто первозданный вид.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 9 500 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="салон">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services4.webp') }}"
+                alt="Глубокая химчистка салона автомобиля"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Глубокая химчистка салона</h3>
+            <p class="services__card-text">
+              Полная очистка текстиля, кожи и пластика с применением
+              гипоаллергенной эко-химии. Удаление стойких пятен и запахов.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 11 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="салон">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services5.webp') }}"
+                alt="Консервация материалов салона автомобиля"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">
+              Консервация материалов салона
+            </h3>
+            <p class="services__card-text">
+              Обработка кожаных и тканевых элементов защитными гидрофобными и
+              грязеотталкивающими составами, продлевающими срок службы.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 6 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="мойка">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services6.webp') }}"
+                alt="Детейлинг-мойка подкапотного пространства"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">
+              Детейлинг-мойка подкапотного пространства
+            </h3>
+            <p class="services__card-text">
+              Безопасное очищение мотора с использованием диэлектрического
+              геля и последующая консервация всех термостойких деталей.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 4 500 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="мойка">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services7.webp') }}"
+                alt="Премиум-мойка кузова автомобиля"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Премиум-мойка кузова 3 фазы</h3>
+            <p class="services__card-text">
+              Бережное бесконтактное и ручное мытье с применением пористых
+              губок, деликатных шампуней и нанесением гидрофобного воска.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 2 500 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="доп-услуги">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services8.webp') }}"
+                alt="Нанесение состава Антидождь на стекла"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">
+              Нанесение состава «Антидождь»
+            </h3>
+            <p class="services__card-text">
+              Долговременная обработка стекол нано-составом для улучшения
+              видимости в сильный дождь и снижения расхода омывающей жидкости.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 3 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+
+          <article class="services__card" data-category="доп-услуги">
+            <div class="services__card-image-wrap">
+              <img
+                src="{{ url('theme://assets/services/services9.webp') }}"
+                alt="Удаление вмятин без покраски PDR"
+                class="services__card-image"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="services__card-title">Удаление вмятин без покраски</h3>
+            <p class="services__card-text">
+              Исправление дефектов кузова по технологии PDR с сохранением
+              заводского лакокрасочного покрытия. Занимает от 30 минут.
+            </p>
+            <div class="services__card-price">
+              <span class="services__price-text">от 2 000 ₽</span>
+            </div>
+            <button class="services__card-more-btn" type="button">
+              подробнее →
+            </button>
+          </article>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

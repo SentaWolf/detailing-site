@@ -1,0 +1,984 @@
+<section class="reviews" id="reviewsSection" aria-labelledby="reviewsTitle">
+  <div class="reviews__overlay" aria-hidden="true"></div>
+  <div
+    class="equalizer equalizer--top"
+    id="reviewsEqualizerAmbient"
+    aria-hidden="true"
+  >
+    <div class="equalizer__track" id="reviewsEqualizerTrack"></div>
+  </div>
+
+  <div class="reviews__container">
+    <div class="reviews__header">
+      <h2 class="reviews__title" id="reviewsTitle">
+        <span class="reviews__title-front">
+    ЧЕСТНЫЙ<wbr /> РЕЙТИНГ <wbr />НА КАРТАХ<wbr />«<span
+      class="reviews__rate-value"
+      >{{ page.header.reviews_rate ?: '5.0' }}</span
+    >» <span style="color: #ffeac5">★</span>
+  </span>
+
+  <span class="reviews__title-back" aria-hidden="true">
+    ЧЕСТНЫЙ<wbr /> РЕЙТИНГ <wbr />НА КАРТАХ<wbr />«<span
+      class="reviews__rate-value"
+      >{{ page.header.reviews_rate ?: '5.0' }}</span
+    >» ★
+  </span>
+      </h2>
+
+      <p class="reviews__sub">
+  На основе
+  <span class="reviews__reviews-amount"
+    >{{ page.header.reviews_amount ?: '50' }}</span
+  >
+  <wbr />отзывов<wbr /> автовладельцев.
+</p>
+    </div>
+
+    <div class="reviews__slider">
+      <div class="reviews__track">
+      {% if page.header.reviews_items %}
+    {% for review in page.header.reviews_items %}
+      <blockquote class="reviews__card">
+        <cite class="reviews__card-name">{{ review.author }}</cite>
+
+        <div
+          class="reviews__card-stars"
+          aria-label="Рейтинг: {{ review.rating }} из 5 звёзд"
+          role="img"
+        >
+          {% for i in 1..5 %}
+            <svg
+              class="reviews__star-svg{% if i <= review.rating %} is-filled{% endif %}"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          {% endfor %}
+        </div>
+
+        <time class="reviews__card-date" datetime="{{ review.date }}">
+          {{ review.date_text }}
+        </time>
+
+        <p class="reviews__card-text">{{ review.text }}</p>
+
+        <button class="reviews__card-more-btn" type="button">
+          читать полностью →
+        </button>
+      </blockquote>
+                  {% endfor %}
+  {% else %}
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Алексей Воронов</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 4 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-02"
+            >2 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Сдавал сюда свою новую машину сразу из автосалона на комплексную
+            защиту полиуретановой плёнкой. Сделали «зону риска» плюс на
+            остальной кузов нанесли керамику. Результат просто потрясающий,
+            машина горит и сияет, гидрофоб отличный! Отдельное спасибо
+            менеджеру за подробную консультацию по уходу и за то, что
+            скидывали фотоотчёты в процессе работы. Сроки выдержали
+            идеально, забрал ровно через три дня, как и договаривались.
+            Рекомендую всем, кто ищет по-настоящему качественный сервис и
+            бережное отношение к автомобилю.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Михаил К.</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-04"
+            >4 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Делал здесь абразивную полировку кузова и химчистку салона с
+            разбором на пятилетней машине. Честно говоря, не ожидал такого
+            эффекта — убрали практически все мелкие царапины и паутинку от
+            моек, цвет стал очень глубоким. Салон теперь пахнет как новый,
+            никаких следов от прошлых химчисток или разводов на коже.
+            Мастера — настоящие профессионалы своего дела.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Екатерина Дмитракова</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-05"
+            >5 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Отличный детейлинг! Приезжала на предпродажную подготовку
+            автомобиля. Сделали всё быстро, качественно и за вменяемые
+            деньги. Машина преобразилась, покупатель нашёлся в первый же
+            день после публикации объявления. Огромное вам спасибо!
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Сергей Власов</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 4 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-05"
+            >5 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Регулярно заезжаю сюда на трехфазную премиум-мойку кузова и
+            уборку салона. Качество всегда на высоте, промывают каждую
+            щелочку, вытирают насухо, никакого песка или разводов.
+            Клиентская зона очень уютная, можно спокойно посидеть с
+            ноутбуком и выпить кофе, пока машина приводится в порядок.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Дмитрий А.</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-06"
+            >6 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Настоятельно рекомендую эту студию. Обратился по поводу удаления
+            вмятины на двери без покраски (притерли на парковке). Мастер за
+            пару часов сотворил настоящее чудо — от дефекта не осталось и
+            следа, геометрия идеальная, краска родная сохранена. Заодно
+            покрыли лобовое стекло антидождем, сейчас в ливни оцениваю
+            результат, щетками почти не пользуюсь на трассе. Сервис
+            европейского уровня, буду обращаться еще.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Артур Мелтонян</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-07"
+            >7 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Лучшие в городе по оклейке кузова! Заклеили матовой
+            полиуретановой пленкой мой внедорожник. Стыков вообще не видно,
+            подвернули всё идеально. Катаюсь уже месяц, нигде ничего не
+            задралось. Настоящий премиум.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Елена Якушева</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-08"
+            >8 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Привозила машину мужа в подарок на химчистку салона и мойку
+            двигателя. Двигатель теперь чистый как с завода, все пластиковые
+            детали законсервированы. Из салона ушли все застарелые пятна от
+            кофе на сиденьях. Муж в восторге от подарка, спасибо за
+            профессионализм!
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+        <blockquote class="reviews__card">
+          <cite class="reviews__card-name">Илья Николаев</cite>
+
+          <div
+            class="reviews__card-stars"
+            aria-label="Рейтинг: 5 звёзд из 5 звёзд"
+            role="img"
+          >
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+            <svg
+              class="reviews__star-svg is-filled"
+              width="30"
+              height="28"
+              viewBox="0 0 30 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.3043 10.6667L15 3L11.6957 10.6667L3 11.4167L9.6087 16.9167L7.52174 25L15.0435 20.5L22.5652 25L20.3913 16.8333L27 11.3333L18.3043 10.6667Z"
+                stroke="#3E3732"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <time class="reviews__card-date" datetime="2026-09-08"
+            >8 сентября</time
+          >
+
+          <p class="reviews__card-text">
+            Качество работ на высшем уровне. Делал локальную полировку фар и
+            покрывал их защитной бронепленкой. Свет стал заметно ярче, ушла
+            вся желтизна и мутность. Персонал вежливый, ценник полностью
+            оправдан результатом.
+          </p>
+
+          <button class="reviews__card-more-btn" type="button">
+            читать полностью →
+          </button>
+        </blockquote>
+
+  {% endif %}
+      </div>
+    </div>
+
+    <div class="reviews__nav">
+      <button
+        class="reviews__arrow-btn prev"
+        type="button"
+        aria-label="Предыдущий отзыв"
+      >
+        <svg
+          class="reviews__arrow-svg"
+          width="156"
+          height="24"
+          viewBox="0 0 156 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M15.2236 10.748L14.417 10.8096V1.54883L1.20898 12L14.417 22.4502V13.1904L15.2236 13.252L145.672 23.2217L155.023 12L145.672 0.777344L15.2236 10.748Z"
+            fill="#A0AEC0"
+            fill-opacity="0.2"
+            stroke="white"
+            stroke-width="1.5"
+          />
+        </svg>
+      </button>
+      <button
+        class="reviews__arrow-btn next"
+        type="button"
+        aria-label="Следующий отзыв"
+      >
+        <svg
+          class="reviews__arrow-svg"
+          width="156"
+          height="24"
+          viewBox="0 0 156 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M140.776 10.748L141.583 10.8096V1.54883L154.791 12L141.583 22.4502V13.1904L140.776 13.252L10.3281 23.2217L0.976562 12L10.3281 0.777344L140.776 10.748Z"
+            fill="#A0AEC0"
+            fill-opacity="0.2"
+            stroke="white"
+            stroke-width="1.5"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="reviews__maps-links">
+  <a
+    class="reviews__link reviews__link--yandex"
+    href="{{ page.header.reviews_yandex_link ?: 'https://yandex.ru' }}"
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+  >
+    Оставить отзыв на Яндекс.Картах
+    <div
+      class="reviews__link-img reviews__link-img--yandex"
+      aria-hidden="true"
+    ></div>
+  </a>
+
+  <a
+    class="reviews__link reviews__link--2gis"
+    href="{{ page.header.reviews_2gis_link ?: 'https://2gis.ru' }}"
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+  >
+    Оставить отзыв в 2ГИС
+    <div
+      class="reviews__link-img reviews__link-img--2gis"
+      aria-hidden="true"
+    ></div>
+  </a>
+</div>
+  </div>
+</section>
