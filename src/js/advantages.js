@@ -243,6 +243,13 @@ export function initAdvantagesTextClamp() {
 
   checkAllDescButtonsVisibility();
 
+  // Пересчитываем высоту, когда кастомные шрифты гарантированно загрузились
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      checkAllDescButtonsVisibility();
+    });
+  }
+
   if (window.ResizeObserver) {
     const resizeObserver = new ResizeObserver(() => {
       checkAllDescButtonsVisibility();
