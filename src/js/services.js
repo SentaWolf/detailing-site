@@ -122,6 +122,9 @@ export function initServicesCatalog() {
   }
 
   // === ПОП-АП ===
+  const PLACEHOLDER_IMG =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
   const popup = document.getElementById("servicesPopup");
   const popupImage = document.getElementById("popupServicesImage");
   const popupPrice = document.getElementById("popupServicesPrice");
@@ -170,7 +173,10 @@ export function initServicesCatalog() {
 
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
-    if (popupImage) popupImage.setAttribute("aria-hidden", "true");
+    if (popupImage) {
+      popupImage.setAttribute("aria-hidden", "true");
+      popupImage.src = PLACEHOLDER_IMG;
+    }
 
     if (
       lastActiveServicesElement &&
@@ -201,6 +207,7 @@ export function initServicesCatalog() {
       closeServicesCatalogPopup();
     }
   });
+
 
   // === ФИЛЬТРЫ ===
   function filterCategory(filterValue) {

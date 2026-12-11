@@ -192,8 +192,11 @@ export function initGallerySlider() {
     moveTrack(currentPosition);
   });
 
-  // ПОП-АП
+   // ПОП-АП
   // =======================================================
+  const PLACEHOLDER_IMG =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
   const popup = document.getElementById("galleryPopup");
   const popupImage = document.getElementById("popupGalleryImage");
   const popupText = document.getElementById("popupGalleryText");
@@ -238,7 +241,10 @@ export function initGallerySlider() {
     popup.classList.remove("is-open");
     popup.setAttribute("aria-hidden", "true");
 
-    if (popupImage) popupImage.setAttribute("aria-hidden", "true");
+    if (popupImage) {
+      popupImage.setAttribute("aria-hidden", "true");
+      popupImage.src = PLACEHOLDER_IMG;
+    }
 
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
