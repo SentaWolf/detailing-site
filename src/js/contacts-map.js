@@ -1,3 +1,5 @@
+import defaultLogoIcon from "@/assets/icons/logo.svg";
+
 export async function initContactsMap() {
   const mapContainer = document.getElementById("servicesMap");
   if (!mapContainer) return;
@@ -49,7 +51,7 @@ export async function initContactsMap() {
   const studioMarkerElement = document.createElement("div");
   studioMarkerElement.className = "map-marker map-marker--studio";
 
-  const markerIcon = window.mapMarkerIcon || `${import.meta.env.BASE_URL}logo.svg`;
+  const markerIcon = window.mapMarkerIcon || defaultLogoIcon;
   const markerAlt = window.mapMarkerAlt || "Детейлинг студия Automania";
 
   studioMarkerElement.innerHTML = `
